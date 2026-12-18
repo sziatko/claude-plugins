@@ -67,21 +67,4 @@ export const register: Register = (on, options) => {
     if (!draws(e.surface)) return next(e)
     return (await drawUsage($, e, s.band)) ?? next(e)
   })
-
-  // The VS Code panel hides the band while a question is open, so the dialog repeats it.
-  on('ui.render', { component: 'AskUserQuestion' }, async ($, e, next) => {
-    const dialog = await next(e)
-    if (e.surface !== 'vscode') return dialog
-
-    const usage = await drawUsage($, e, s.band)
-    if (usage === undefined) return dialog
-
-    const { Box } = $.ui.resolve(e)
-    return (
-      <Box flexDirection="column" gap={1}>
-        {usage}
-        {dialog}
-      </Box>
-    )
-  })
 }

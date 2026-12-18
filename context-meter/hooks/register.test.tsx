@@ -139,25 +139,10 @@ test('a measurement redraws', async ($, on) => {
   expect(invalidated).toEqual(['ui.render'])
 })
 
-test('in VS Code the dialog carries the line above its form', async ($, on) => {
-  engine(on, { tokens: 24_000, env: '300000', usd: 1.5 })
-  const ui = await $.ui.mount({ ...dialog(), surface: 'vscode' })
-
-  expect((await ui.find({ type: 'Text', text: /▰/ }))?.text).toBe('▰▱▱▱▱▱▱▱▱▱ 8% · 24k / 300k · $1.50')
-  await ui.unmount()
-})
-
-test('with no figure yet the dialog is the form alone', async ($, on) => {
-  engine(on, { env: '300000' })
-  const ui = await $.ui.mount({ ...dialog(), surface: 'vscode' })
-
-  expect(await ui.find({ type: 'Text', text: /▰/ })).toBeUndefined()
-  await ui.unmount()
-})
-
-test('a terminal dialog is left alone', async ($, on) => {
+// The VS Code panel keeps the band above an open question, so a copy in the dialog doubles it.
+test('the dialog is left to the engine', async ($, on) => {
   engine(on, { tokens: 24_000, env: '300000' })
-  const ui = await $.ui.mount({ ...dialog(), surface: 'terminal' })
+  const ui = await $.ui.mount({ ...dialog(), surface: 'vscode' })
 
   expect(await ui.find({ type: 'Text', text: /▰/ })).toBeUndefined()
   await ui.unmount()

@@ -47,11 +47,11 @@ You need a Claude Code build that loads plugin hooks modules (tested on 2.1.319)
 
 ## Where the bar shows
 
-| Surface | Bar above the prompt | Bar inside an open question |
-| --- | --- | --- |
-| VS Code extension | yes | yes (the panel hides the bar while a question is open) |
-| Desktop app | yes | no |
-| Terminal | off by default, `show_in_terminal` turns it on | no |
+| Surface | Bar above the prompt |
+| --- | --- |
+| VS Code extension | yes |
+| Desktop app | yes |
+| Terminal | off by default, `show_in_terminal` turns it on |
 
 The terminal is opt-in because most people already have a status line there with the same
 figures.
